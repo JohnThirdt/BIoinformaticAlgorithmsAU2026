@@ -3,7 +3,7 @@ def nussinov_matrix(dna:str)->list[list[int]]:
     S = [[0] * n for _ in range(n)]
     valid_pairs = {("A", "U"), ("U", "A"), ("G", "C"), ("C", "G")}
 
-    for m in range(3,n): # цикл по длинам от 4 иттерации 
+    for m in range(4,n): # цикл по длинам от 4 иттерации 
         for i in range(n - m): # начало шпильки
             j = i + m # конец
             S[i][j] = max(S[i + 1][j], S[i][j - 1]) # если не комплиментарные
@@ -22,7 +22,7 @@ def nussinov_back(S: list[list[int]], dna: str) -> list[tuple[int, int]]:
     pairs = []
 
     def way_back(i: int, j: int): # восстанавливаем индексы для шпилек - подробнее в ридми
-        if j-i<3:
+        if j-i<4:
             return 
         elif S[i][j] == S[i+1][j]:
             way_back(i+1,j)
